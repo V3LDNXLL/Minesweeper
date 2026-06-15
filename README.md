@@ -1,119 +1,145 @@
 # Minesweeper Java
 
-Classic Minesweeper implemented in Java Swing according to the qualification
-paper requirements. The game is ready to run from VS Code, IntelliJ IDEA, or
-the included `Launch Minesweeper.vbs` file.
+A classic Minesweeper game written in Java using Swing.
 
-- object-oriented structure: `Cell`, `GameField`, `GameLogic`, `MainWindow`;
-- random mine generation after the first click, so the first move is safe;
-- adjacent mine counting;
-- left-click cell opening and right-click flag toggling;
+## Features
+
+- three difficulty levels;
+- a safe area around the first opened cell;
 - automatic opening of empty areas;
-- win and loss detection;
-- timer, remaining flag counter, and difficulty selection.
-- local pixel-art icons for the smile button and mines.
+- flag placement;
+- remaining mine counter and timer;
+- pixel-style digits, smile icons, and a mine image;
+- a separate victory screen without pop-up windows;
+- instant victory with `Ctrl+W`.
 
-## Required software
+## Requirements
 
-Install JDK 17 or newer. Eclipse Temurin is a good option:
+The game requires JDK 17 or newer.
 
-```text
+You can download Eclipse Temurin JDK here:
 https://adoptium.net/temurin/releases/
-```
 
-After installation, check that Java is available:
+Check the Java installation with:
 
 ```powershell
 java -version
 javac -version
 ```
 
+## Quick Start
+
+1. Open the project folder.
+2. Double-click `run.bat`.
+3. The launcher compiles the source code, copies the images to the `out`
+   directory, and starts the game.
+
 ## Run in Visual Studio Code
 
-1. Install the `Extension Pack for Java` extension by Microsoft.
-2. Open this project folder in VS Code.
+1. Install Microsoft's `Extension Pack for Java`.
+2. Open the project folder in Visual Studio Code.
 3. Open `src/main/java/minesweeper/MinesweeperApp.java`.
-4. Press `Run` above the `main` method, or open Run and Debug and choose
-   `Run Minesweeper`.
+4. Click `Run` above the `main` method.
 
-## Run by double click
+You can also open `Run and Debug` and select `Run Minesweeper`.
 
-Double-click `Launch Minesweeper.vbs` to start the game without a console
-window. It compiles the source files into `out/`, copies resources, and starts
-the game through `javaw`.
+## Controls
 
-`Ctrl+W` instantly wins the current game.
+- left mouse button opens a cell;
+- right mouse button places or removes a flag;
+- the smile button starts a new game;
+- the `Game` menu starts a new game or changes the difficulty;
+- `Ctrl+W` instantly completes the game with a victory.
 
-## Run in IntelliJ IDEA
+## Difficulty Levels
 
-1. Open this project folder.
-2. Configure JDK 17 or newer in project settings.
-3. Run `minesweeper.MinesweeperApp`.
+| Level | Board | Mines |
+|---|---:|---:|
+| Beginner | 9 x 9 | 10 |
+| Intermediate | 16 x 16 | 40 |
+| Expert | 16 x 30 | 99 |
 
-## Run from Command Prompt or PowerShell
+## Project Structure
 
-```powershell
-javac -d out src/main/java/minesweeper/*.java
-java -cp out minesweeper.MinesweeperApp
-```
+- `Cell.java` - stores the state of one cell;
+- `Difficulty.java` - contains difficulty settings;
+- `GameField.java` - creates the board, places mines, and counts neighbors;
+- `GameLogic.java` - contains the game rules;
+- `MainWindow.java` - creates the graphical interface;
+- `MinesweeperApp.java` - application entry point;
+- `src/main/resources/minesweeper/assets` - game images;
+- `run.bat` - simple launcher.
 
 ---
 
 # Сапер Java
 
-Класична гра "Сапер", реалізована мовою Java з використанням бібліотеки Swing
-відповідно до вимог кваліфікаційної роботи. Гру можна запускати з Visual
-Studio Code, IntelliJ IDEA або через файл запуску без консолі.
+Класична гра «Сапер», написана мовою Java з використанням Swing.
 
-- об'єктно-орієнтована структура: `Cell`, `GameField`, `GameLogic`, `MainWindow`;
-- випадкова генерація мін після першого кліку, тому перший хід безпечний;
-- підрахунок мін навколо клітинок;
-- відкриття клітинки лівою кнопкою миші та встановлення прапорця правою кнопкою;
+## Можливості
+
+- три рівні складності;
+- безпечна зона навколо першої відкритої клітинки;
 - автоматичне відкриття порожніх областей;
-- визначення перемоги та поразки;
-- таймер, лічильник прапорців, що залишилися, і вибір рівня складності;
-- локальні піксельні іконки для кнопки зі смайликом і мін.
+- встановлення прапорців;
+- лічильник мін, що залишилися, і таймер;
+- піксельні цифри, смайлики та зображення міни;
+- окремий екран перемоги без спливаючих вікон;
+- миттєва перемога за допомогою `Ctrl+W`.
 
 ## Необхідне програмне забезпечення
 
-Встановіть JDK 17 або новішу версію. Хороший варіант - Eclipse Temurin:
+Для роботи гри потрібен JDK 17 або новіший.
 
-```text
+Завантажити Eclipse Temurin JDK можна тут:
 https://adoptium.net/temurin/releases/
-```
 
-Після встановлення перевірте, що Java доступна:
+Перевірити встановлення Java можна командами:
 
 ```powershell
 java -version
 javac -version
 ```
 
+## Швидкий запуск
+
+1. Відкрийте папку проєкту.
+2. Двічі натисніть файл `run.bat`.
+3. Файл запуску скомпілює код, скопіює зображення до папки `out`
+   і запустить гру.
+
 ## Запуск у Visual Studio Code
 
 1. Встановіть розширення `Extension Pack for Java` від Microsoft.
-2. Відкрийте цю папку проєкту у VS Code.
-3. Відкрийте файл `src/main/java/minesweeper/MinesweeperApp.java`.
-4. Натисніть `Run` над методом `main` або відкрийте Run and Debug і виберіть
-   `Run Minesweeper`.
+2. Відкрийте папку проєкту у Visual Studio Code.
+3. Відкрийте `src/main/java/minesweeper/MinesweeperApp.java`.
+4. Натисніть `Run` над методом `main`.
 
-## Запуск подвійним кліком
+Також можна відкрити `Run and Debug` і вибрати `Run Minesweeper`.
 
-Двічі натисніть `Launch Minesweeper.vbs`, щоб запустити гру без консольного
-вікна. Цей файл компілює вихідні файли в папку `out/`, копіює ресурси та
-запускає гру через `javaw`.
+## Керування
 
-`Ctrl+W` миттєво завершує поточну гру перемогою.
+- ліва кнопка миші відкриває клітинку;
+- права кнопка миші встановлює або прибирає прапорець;
+- кнопка зі смайликом починає нову гру;
+- меню `Game` починає нову гру або змінює рівень складності;
+- `Ctrl+W` миттєво завершує гру перемогою.
 
-## Запуск в IntelliJ IDEA
+## Рівні складності
 
-1. Відкрийте цю папку проєкту.
-2. Налаштуйте JDK 17 або новішу версію в параметрах проєкту.
-3. Запустіть `minesweeper.MinesweeperApp`.
+| Рівень | Поле | Міни |
+|---|---:|---:|
+| Beginner | 9 x 9 | 10 |
+| Intermediate | 16 x 16 | 40 |
+| Expert | 16 x 30 | 99 |
 
-## Запуск з Command Prompt або PowerShell
+## Структура проєкту
 
-```powershell
-javac -d out src/main/java/minesweeper/*.java
-java -cp out minesweeper.MinesweeperApp
-```
+- `Cell.java` - зберігає стан однієї клітинки;
+- `Difficulty.java` - містить параметри рівнів складності;
+- `GameField.java` - створює поле, розміщує міни та рахує сусідів;
+- `GameLogic.java` - містить правила гри;
+- `MainWindow.java` - створює графічний інтерфейс;
+- `MinesweeperApp.java` - точка входу до програми;
+- `src/main/resources/minesweeper/assets` - зображення гри;
+- `run.bat` - простий файл запуску.

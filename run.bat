@@ -27,5 +27,4 @@ if errorlevel 1 (
 )
 
 xcopy /E /I /Y src\main\resources out >nul
-
 "%JAVA%" -cp out minesweeper.MinesweeperApp
